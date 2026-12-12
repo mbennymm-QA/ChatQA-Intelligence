@@ -1,0 +1,30 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+backend/chatqa.db
+backend/*.db
+
+# Frontend
+node_modules/
+frontend/dist/
+frontend/node_modules/
+
+# Tool output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+.DS_Store
+Thumbs.db
