@@ -15,8 +15,8 @@ import remarkGfm from "remark-gfm";
 import { AppSidebar } from "../components/AppSidebar";
 import { Toast } from "../components/Toast";
 import type { ToastMessage } from "../components/Toast";
-import { conversationApi, errorMessage } from "../services/api";
-import type { Conversation, Message, MessagePair } from "../types";
+import { conversationApi, errorMessage, systemApi } from "../services/api";
+import type { Conversation, Message, MessagePair, ProviderStatus } from "../types";
 import { formatDate, initials } from "../utils/format";
 import { useAuth } from "../contexts/AuthContext";
 
@@ -34,11 +34,29 @@ export function ChatPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [copiedId, setCopiedId] = useState<number | null>(null);
+  const [providerStatus, setProviderStatus] = useState<ProviderStatus | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const skipLoadRef = useRef<number | null>(null);
   const userChangedConversationRef = useRef(false);
   const activeIdRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    systemApi.health()
+      .then((status) => {
+        if (active) setProviderStatus(status);
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setProviderStatus(null);
+          setToast({ type: "error", text: `Could not load AI provider mode: ${errorMessage(error)}` });
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const loadConversations = useCallback(async (query: string) => {
     try {
@@ -241,8 +259,17 @@ export function ChatPage() {
             <div className="text-sm font-semibold sm:hidden">{activeConversation?.title || "Chat workspace"}</div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-[11px] font-medium text-brand-700 sm:inline-flex dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300">
-              <Sparkles size={13} className="mr-1.5" /> Demo assistant
+            <span
+              title={providerStatus?.llm_model ? `Model: ${providerStatus.llm_model}` : undefined}
+              className={`inline-flex max-w-[135px] items-center truncate rounded-full border px-2 py-1.5 text-[10px] font-medium sm:max-w-none sm:px-3 sm:text-[11px] ${
+                providerStatus?.llm_provider === "mock"
+                  ? "border-blue-100 bg-blue-50 text-brand-700 dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300"
+                  : providerStatus
+                    ? "border-emerald-100 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
+                    : "border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
+              }`}
+            >
+              <Sparkles size={13} className="mr-1.5 shrink-0" /> {providerModeLabel(providerStatus)}
             </span>
             <div className="grid h-8 w-8 place-items-center rounded-full bg-violet-100 text-[11px] font-semibold text-violet-700 dark:bg-violet-950 dark:text-violet-300">{user ? initials(user.full_name) : "?"}</div>
           </div>
@@ -268,7 +295,7 @@ export function ChatPage() {
                   </button>
                 ))}
               </div>
-              <p className="mt-8 text-[11px] text-slate-400">Responses use a deterministic local mock provider, not a real AI model.</p>
+              <p className="mt-8 text-[11px] text-slate-400">Responses use the provider configured on the server.</p>
             </div>
           ) : (
             <div className="flex-1 overflow-y-auto px-4 py-8 sm:px-8">
@@ -285,6 +312,11 @@ export function ChatPage() {
                       <div className={`mb-1.5 flex items-center gap-2 text-[11px] text-slate-400 ${message.sender_type === "user" ? "justify-end" : ""}`}>
                         <span className="font-semibold text-slate-600 dark:text-slate-300">{message.sender_type === "user" ? "You" : "ChatQA assistant"}</span>
                         <span>{formatDate(message.created_at)}</span>
+                        {message.sender_type === "assistant" && message.response_metadata?.provider && (
+                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] dark:bg-slate-800">
+                            {responseProviderLabel(message.response_metadata.provider)}
+                          </span>
+                        )}
                         {message.pending && <span>Sending…</span>}
                       </div>
                       <div className={`rounded-2xl px-4 py-3.5 text-left text-sm leading-7 ${
@@ -341,7 +373,7 @@ export function ChatPage() {
                   </div>
                 </div>
               </div>
-              <p className="mt-2 text-center text-[10px] text-slate-400">ChatQA Intelligence · local deterministic demo responses</p>
+              <p className="mt-2 text-center text-[10px] text-slate-400">ChatQA Intelligence · server-configured assistant</p>
             </div>
           </div>
         </section>
@@ -354,4 +386,17 @@ export function ChatPage() {
 function replacePending(messages: ChatMessage[], localKey: string, pair: MessagePair): ChatMessage[] {
   const withoutPending = messages.filter((message) => message.localKey !== localKey);
   return [...withoutPending, pair.user_message, pair.assistant_message];
+}
+
+function providerModeLabel(status: ProviderStatus | null): string {
+  if (!status) return "AI mode unavailable";
+  if (status.llm_provider === "mock") return "Mock mode";
+  if (status.llm_provider === "ollama") return "Local AI · Ollama";
+  return "Real AI · compatible API";
+}
+
+function responseProviderLabel(provider: string): string {
+  if (provider === "deterministic-mock") return "Mock response";
+  if (provider === "ollama") return "Ollama AI";
+  return "AI response";
 }

@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.dependencies import get_current_user
 from app.models import Conversation, Message, User
+from app.providers import ChatProviderError, create_chat_provider
 from app.repositories.conversations import count_messages, get_owned
 from app.schemas import (
     ConversationCreate,
@@ -19,7 +20,7 @@ from app.schemas import (
 from app.services.chat import ChatService
 
 router = APIRouter(prefix="/api/conversations", tags=["conversations"])
-chat_service = ChatService()
+chat_service = ChatService(provider=create_chat_provider())
 
 
 def owned_conversation(db: Session, conversation_id: int, owner_id: int) -> Conversation:
@@ -143,7 +144,16 @@ def send_message(
     user: User = Depends(get_current_user),
 ) -> MessagePairOut:
     conversation = owned_conversation(db, conversation_id, user.id)
-    user_message, assistant_message = chat_service.respond(db, conversation, payload.content.strip())
+    try:
+        user_message, assistant_message = chat_service.respond(db, conversation, payload.content.strip())
+    except ChatProviderError as error:
+        db.rollback()
+        headers = {"Retry-After": error.retry_after} if error.retry_after else None
+        raise HTTPException(
+            status_code=error.status_code,
+            detail=str(error),
+            headers=headers,
+        ) from None
     return MessagePairOut(
         user_message=serialize_message(user_message),
         assistant_message=serialize_message(assistant_message),

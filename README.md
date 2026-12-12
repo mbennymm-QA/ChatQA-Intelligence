@@ -1,6 +1,6 @@
 # ChatQA Intelligence
 
-ChatQA Intelligence is a locally runnable chat application built with React, TypeScript, FastAPI, SQLAlchemy, Alembic, and PostgreSQL. The initial assistant uses a **deterministic local mock provider**; it is not a real AI model. The provider interface is isolated so a real model provider can be added later without changing the chat API.
+ChatQA Intelligence is a locally runnable chat application built with React, TypeScript, FastAPI, SQLAlchemy, Alembic, and PostgreSQL. It uses a local Ollama model by default and retains a deterministic mock provider for development and automated tests. The browser never communicates directly with Ollama.
 
 ## Features
 
@@ -17,7 +17,7 @@ ChatQA Intelligence is a locally runnable chat application built with React, Typ
 backend/
   app/
     core/          configuration and password/JWT security
-    providers/     ChatProvider protocol and deterministic MockChatProvider
+    providers/     ChatProvider protocol, mock, Ollama and compatible providers, and provider factory
     routers/       authentication, conversations, profile, administration
     repositories/  shared user and conversation data access
     services/      conversation response orchestration
@@ -42,7 +42,9 @@ docker-compose.yml PostgreSQL service
 - Node.js 20+
 - Docker Desktop only if you want PostgreSQL locally. SQLite is the default development database.
 
-## Quick start (SQLite)
+## Quick start (Ollama + SQLite)
+
+Install Ollama and download the configured model using the Windows instructions below before sending chat messages. SQLite is the default development database.
 
 ### Backend
 
@@ -71,6 +73,56 @@ npm run dev
 ```
 
 Open `http://localhost:5173`, register an account, and start chatting. The Vite development server proxies `/api` requests to `http://localhost:8000`. Chat and account data are stored by the backend database; the browser stores only the bearer token.
+
+## Ollama local AI provider
+
+The backend uses Ollama's official Python client and local chat API. The default configuration is `LLM_PROVIDER=ollama`, `OLLAMA_BASE_URL=http://localhost:11434`, and `OLLAMA_MODEL=llama3.2`. Ollama runs locally, so this setup does not require an API key. The backend sends bounded conversation history and persists the assistant response and provider/model metadata as before.
+
+### Windows setup
+
+1. Install Ollama for Windows from [ollama.com/download](https://ollama.com/download).
+2. Start the Ollama application. If it is not already running, start the service in a PowerShell terminal with `ollama serve` and leave that terminal open.
+3. Download the default model:
+
+   ```powershell
+   ollama pull llama3.2
+   ```
+
+4. Verify it is installed:
+
+   ```powershell
+   ollama list
+   ```
+
+5. From the project root, create the backend environment file:
+
+   ```powershell
+   Copy-Item .\backend\.env.example .\backend\.env
+   ```
+
+   The template already selects Ollama. To use another model, change `OLLAMA_MODEL` in `backend/.env` and download it with `ollama pull <model-name>`. Change `OLLAMA_BASE_URL` if the Ollama service is not at the default local address. No API key is needed.
+
+6. Start or restart FastAPI from the backend directory:
+
+   ```powershell
+   Set-Location .\backend
+   .\.venv\Scripts\Activate.ps1
+   uvicorn app.main:app --reload
+   ```
+
+7. In a second PowerShell terminal, run the frontend:
+
+   ```powershell
+   Set-Location .\frontend
+   npm install
+   npm run dev
+   ```
+
+8. Open `http://localhost:5173`, sign in, and send a chat message. `GET http://localhost:8000/api/health` reports the selected provider and model, and whether the backend `.env` file exists. It does not make a live Ollama request; sending a chat message tests the connection.
+
+If Ollama is unavailable or the model is missing, the backend returns a clear error and does not switch to mock mode. Automated tests use mocked HTTP responses and do not require Ollama to be installed or running. To intentionally use the deterministic mock provider, set `LLM_PROVIDER=mock` in `backend/.env` and restart FastAPI. The generic `openai_compatible` provider is also retained for other gateways; it uses `LLM_API_KEY`, `LLM_BASE_URL`, and `LLM_MODEL`.
+
+`.env` files are ignored by Git (`.env.example` is the checked-in template). Do not put provider credentials in frontend environment variables, source files, logs, or browser requests.
 
 ## PostgreSQL
 
@@ -113,7 +165,7 @@ The seed command requires a password with at least 12 characters. It does not co
 
 | Method | Path | Purpose |
 |---|---|---|
-| `GET` | `/api/health` | Health check |
+| `GET` | `/api/health` | Health check and non-secret provider/key/env-file diagnostics |
 | `POST` | `/api/auth/register` | Register a regular account |
 | `POST` | `/api/auth/login` | Issue bearer token |
 | `GET` | `/api/auth/me` | Current account |
@@ -132,7 +184,8 @@ Conversation endpoints verify ownership and return `404` for another user’s co
 
 ## Limitations
 
-- `MockChatProvider` returns deterministic, topic-aware demo responses and does not call an LLM or external service.
+- `MockChatProvider` returns deterministic demo responses and does not call an LLM or external service.
+- Ollama requires the local service to be running and the configured model to be downloaded; the provider does not fabricate a response when either is unavailable.
 - The seed command creates one administrator and a small sample conversation; it does not provision demo credentials.
 - There is no email verification, password-reset email workflow, refresh-token rotation, or production deployment configuration.
 - SQLite is suitable for local development. Use PostgreSQL for multi-user or deployment testing.

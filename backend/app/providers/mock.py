@@ -5,6 +5,7 @@ from app.providers.base import ChatTurn
 
 class MockChatProvider:
     name = "deterministic-mock"
+    model: str | None = None
 
     def generate(self, prompt: str, context: list[ChatTurn]) -> str:
         text = prompt.strip()
