@@ -1,0 +1,71 @@
+manual_case_id,module,automation_status,execution_classification,source,is_synthetic
+TC-001,Registration,Automated,passed,traceability.csv,False
+TC-002,Registration,Automated,passed,traceability.csv,False
+TC-003,Registration,Automated,passed,traceability.csv,False
+TC-004,Registration,Automated,passed,traceability.csv,False
+TC-005,Privilege,Automated,passed,traceability.csv,False
+TC-006,Login,Automated,passed,traceability.csv,False
+TC-007,Login,Automated,passed,traceability.csv,False
+TC-008,Login,Automated,passed,traceability.csv,False
+TC-009,Session,Automated,passed,traceability.csv,False
+TC-010,Session,Automated,passed,traceability.csv,False
+TC-011,Role access,Automated,passed,traceability.csv,False
+TC-012,Conversation,Automated,passed,traceability.csv,False
+TC-013,Conversation,Automated,passed,traceability.csv,False
+TC-014,Title,Automated,passed,traceability.csv,False
+TC-015,Rename/search,Automated,passed,traceability.csv,False
+TC-016,Search,Automated,passed,traceability.csv,False
+TC-017,Ownership,Automated,passed,traceability.csv,False
+TC-018,Delete,Automated,passed,traceability.csv,False
+TC-019,Delete,Automated,passed,traceability.csv,False
+TC-020,Messaging,Automated,passed,traceability.csv,False
+TC-021,Message limit,Automated,passed,traceability.csv,False
+TC-022,Validation,Automated,passed,traceability.csv,False
+TC-023,Keyboard,Automated,passed,traceability.csv,False
+TC-024,Context,Automated,passed,traceability.csv,False
+TC-025,Persistence,Automated,passed,traceability.csv,False
+TC-026,Rendering,Automated,passed,traceability.csv,False
+TC-027,Copy,Automated,passed,traceability.csv,False
+TC-028,Retry,Automated,passed,traceability.csv,False
+TC-029,Suggestions,Automated,passed,traceability.csv,False
+TC-030,Ollama config,Partially automated,partial,traceability.csv,False
+TC-031,Ollama,Partially automated,partial,traceability.csv,False
+TC-032,Ollama,Partially automated,partial,traceability.csv,False
+TC-033,Ollama,Partially automated,partial,traceability.csv,False
+TC-034,Ollama,Partially automated,partial,traceability.csv,False
+TC-035,Fallback,Partially automated,partial,traceability.csv,False
+TC-036,Mock,Automated,passed,traceability.csv,False
+TC-037,Compatible provider,Partially automated,partial,traceability.csv,False
+TC-038,Profile,Automated,passed,traceability.csv,False
+TC-039,Profile security,Automated,passed,traceability.csv,False
+TC-040,Password,Automated,passed,traceability.csv,False
+TC-041,Password,Automated,passed,traceability.csv,False
+TC-042,Theme,Automated,passed,traceability.csv,False
+TC-043,Theme persistence,Automated,passed,traceability.csv,False
+TC-044,Dashboard,Automated,passed,traceability.csv,False
+TC-045,Dashboard,Partially automated,partial,traceability.csv,False
+TC-046,Admin users,Automated,passed,traceability.csv,False
+TC-047,Admin security,Automated,passed,traceability.csv,False
+TC-048,Admin conversations,Automated,passed,traceability.csv,False
+TC-049,Persistence,Partially automated,partial,traceability.csv,False
+TC-050,Database,Automated,passed,traceability.csv,False
+TC-051,Database,Blocked (PostgreSQL service unavailable),blocked,traceability.csv,False
+TC-052,Migration,Partially automated,partial,traceability.csv,False
+TC-053,Cascade,Automated,passed,traceability.csv,False
+TC-054,Validation,Automated,passed,traceability.csv,False
+TC-055,Provider errors,Automated,passed,traceability.csv,False
+TC-056,Secrets,Partially automated,partial,traceability.csv,False
+TC-057,Health,Automated,passed,traceability.csv,False
+TC-058,Configuration,Partially automated,partial,traceability.csv,False
+TC-059,Admin seed,Automated,passed,traceability.csv,False
+TC-060,Offline tests,Automated,passed,traceability.csv,False
+TC-061,Messaging,Automated,passed,traceability.csv,False
+TC-062,Messaging,Automated,passed,traceability.csv,False
+TC-063,Password,Automated,passed,traceability.csv,False
+TC-064,Access Control,Automated,passed,traceability.csv,False
+TC-065,Conversation Ownership,Automated,passed,traceability.csv,False
+TC-066,Provider,Automated,passed,traceability.csv,False
+TC-067,Diagnostics,Partially automated,partial,traceability.csv,False
+TC-068,Persistence,Partially automated,partial,traceability.csv,False
+TC-069,Preferences,Automated,passed,traceability.csv,False
+TC-070,Provider Testing,Automated,passed,traceability.csv,False

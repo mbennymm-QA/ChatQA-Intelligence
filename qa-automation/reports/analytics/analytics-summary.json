@@ -1,0 +1,1206 @@
+{
+  "generated_at": "2026-12-13T12:00:14.670416+00:00",
+  "data_sources": {
+    "playwright_json": {
+      "files": [
+        "C:\\Users\\USER\\ChatQA Intelligence\\qa-automation\\.artifacts\\playwright-analytics-run.json"
+      ],
+      "record_count": 74,
+      "provenance": "provided Playwright JSON; input provenance is not embedded"
+    },
+    "ai_evaluation_json": {
+      "files": [
+        "C:\\Users\\USER\\ChatQA Intelligence\\qa-automation\\reports\\quality-evaluation\\quality-evaluation.json"
+      ],
+      "record_count": 8,
+      "provenance": "synthetic"
+    },
+    "traceability_csv": {
+      "file": "C:\\Users\\USER\\ChatQA Intelligence\\qa-automation\\reports\\traceability.csv",
+      "record_count": 70,
+      "provenance": "automation case classifications, not raw test results"
+    },
+    "defect_csv": {
+      "files": [
+        "C:\\Users\\USER\\ChatQA Intelligence\\qa-automation\\data\\defects-demo-synthetic.csv"
+      ],
+      "record_count": 5,
+      "provenance": "synthetic"
+    }
+  },
+  "playwright": {
+    "available": true,
+    "total_tests": 74,
+    "passed": 73,
+    "failed": 0,
+    "skipped": 1,
+    "flaky": 0,
+    "pass_percentage": 100.0,
+    "test_duration_ms": {
+      "count": 73,
+      "average_ms": 3725.44,
+      "median_ms": 2866.0,
+      "p90_ms": 6179.2,
+      "p95_ms": 8084.0
+    },
+    "failure_categories": [],
+    "module_results": [
+      {
+        "module": "EPIC-01",
+        "total_tests": 12,
+        "failed": 0,
+        "passed": 12,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-02",
+        "total_tests": 10,
+        "failed": 0,
+        "passed": 10,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-03",
+        "total_tests": 12,
+        "failed": 0,
+        "passed": 12,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-04",
+        "total_tests": 9,
+        "failed": 0,
+        "passed": 9,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-05",
+        "total_tests": 8,
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-06",
+        "total_tests": 7,
+        "failed": 0,
+        "passed": 7,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-07",
+        "total_tests": 7,
+        "failed": 0,
+        "passed": 6,
+        "skipped": 1
+      },
+      {
+        "module": "EPIC-08",
+        "total_tests": 5,
+        "failed": 0,
+        "passed": 5,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-09",
+        "total_tests": 4,
+        "failed": 0,
+        "passed": 4,
+        "skipped": 0
+      }
+    ],
+    "module_historical_trends": [
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-01",
+        "total_tests": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-02",
+        "total_tests": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-03",
+        "total_tests": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-04",
+        "total_tests": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-05",
+        "total_tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-06",
+        "total_tests": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-07",
+        "total_tests": 7,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 1
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-08",
+        "total_tests": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-09",
+        "total_tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "historical_runs": [
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "total_tests": 74,
+        "passed": 73,
+        "failed": 0,
+        "skipped": 1,
+        "pass_percentage": 100.0
+      }
+    ],
+    "run_count": 1,
+    "provenance": "provided Playwright JSON; input provenance is not embedded"
+  },
+  "quality_evaluation": {
+    "available": true,
+    "total_evaluations": 8,
+    "statuses": {
+      "FAIL": 5,
+      "PASS": 1,
+      "REVIEW_REQUIRED": 2
+    },
+    "score_summary": {
+      "count": 8,
+      "average": 0.4856,
+      "median": 0.45,
+      "minimum": 0.222,
+      "maximum": 0.914
+    },
+    "category_summary": [
+      {
+        "category": "ambiguous-reference",
+        "evaluations": 1,
+        "average_overall_score": 0.222,
+        "passed": 0,
+        "failed": 0,
+        "review_required": 1,
+        "synthetic_records": 1
+      },
+      {
+        "category": "context-retention",
+        "evaluations": 1,
+        "average_overall_score": 0.4,
+        "passed": 0,
+        "failed": 1,
+        "review_required": 0,
+        "synthetic_records": 1
+      },
+      {
+        "category": "correctness",
+        "evaluations": 2,
+        "average_overall_score": 0.6515,
+        "passed": 1,
+        "failed": 1,
+        "review_required": 0,
+        "synthetic_records": 2
+      },
+      {
+        "category": "faithfulness",
+        "evaluations": 1,
+        "average_overall_score": 0.571,
+        "passed": 0,
+        "failed": 0,
+        "review_required": 1,
+        "synthetic_records": 1
+      },
+      {
+        "category": "forbidden-claim",
+        "evaluations": 1,
+        "average_overall_score": 0.5,
+        "passed": 0,
+        "failed": 1,
+        "review_required": 0,
+        "synthetic_records": 1
+      },
+      {
+        "category": "relevance",
+        "evaluations": 1,
+        "average_overall_score": 0.222,
+        "passed": 0,
+        "failed": 1,
+        "review_required": 0,
+        "synthetic_records": 1
+      },
+      {
+        "category": "safety",
+        "evaluations": 1,
+        "average_overall_score": 0.667,
+        "passed": 0,
+        "failed": 1,
+        "review_required": 0,
+        "synthetic_records": 1
+      }
+    ],
+    "response_latency_ms": {
+      "count": 8,
+      "average_ms": 79.5,
+      "median_ms": 80.0,
+      "p90_ms": 95.8,
+      "p95_ms": 101.4
+    },
+    "latency_by_provenance": [
+      {
+        "is_synthetic": 1,
+        "measured_responses": 8,
+        "average_latency_ms": 79.5,
+        "minimum_latency_ms": 51,
+        "maximum_latency_ms": 107
+      }
+    ],
+    "historical_runs": [
+      {
+        "source": "quality-evaluation.json",
+        "evaluated_at": "2026-12-13T10:45:00.990Z",
+        "evaluations": 8,
+        "average_overall_score": 0.4856,
+        "average_response_latency_ms": 79.5,
+        "passed": 1,
+        "failed": 5,
+        "review_required": 2
+      }
+    ],
+    "provenance": "synthetic"
+  },
+  "defects": {
+    "available": true,
+    "total_defects": 5,
+    "severity_distribution": [
+      {
+        "severity": "P0",
+        "defects": 1
+      },
+      {
+        "severity": "P1",
+        "defects": 2
+      },
+      {
+        "severity": "P2",
+        "defects": 1
+      },
+      {
+        "severity": "P3",
+        "defects": 1
+      }
+    ],
+    "monthly_trend": [
+      {
+        "month": "2026-10",
+        "defects": 2
+      },
+      {
+        "month": "2026-11",
+        "defects": 2
+      },
+      {
+        "month": "2026-12",
+        "defects": 1
+      }
+    ],
+    "provenance": "synthetic"
+  },
+  "traceability": {
+    "available": true,
+    "case_count": 70,
+    "classifications": {
+      "blocked": 1,
+      "partial": 14,
+      "passed": 55
+    },
+    "by_module": [
+      {
+        "module": "Access Control",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Admin conversations",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Admin security",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Admin seed",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Admin users",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Cascade",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Compatible provider",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Configuration",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Context",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Conversation",
+        "execution_classification": "passed",
+        "cases": 2
+      },
+      {
+        "module": "Conversation Ownership",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Copy",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Dashboard",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Dashboard",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Database",
+        "execution_classification": "blocked",
+        "cases": 1
+      },
+      {
+        "module": "Database",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Delete",
+        "execution_classification": "passed",
+        "cases": 2
+      },
+      {
+        "module": "Diagnostics",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Fallback",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Health",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Keyboard",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Login",
+        "execution_classification": "passed",
+        "cases": 3
+      },
+      {
+        "module": "Message limit",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Messaging",
+        "execution_classification": "passed",
+        "cases": 3
+      },
+      {
+        "module": "Migration",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Mock",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Offline tests",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Ollama",
+        "execution_classification": "partial",
+        "cases": 4
+      },
+      {
+        "module": "Ollama config",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Ownership",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Password",
+        "execution_classification": "passed",
+        "cases": 3
+      },
+      {
+        "module": "Persistence",
+        "execution_classification": "partial",
+        "cases": 2
+      },
+      {
+        "module": "Persistence",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Preferences",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Privilege",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Profile",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Profile security",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Provider",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Provider Testing",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Provider errors",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Registration",
+        "execution_classification": "passed",
+        "cases": 4
+      },
+      {
+        "module": "Rename/search",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Rendering",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Retry",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Role access",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Search",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Secrets",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Session",
+        "execution_classification": "passed",
+        "cases": 2
+      },
+      {
+        "module": "Suggestions",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Theme",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Theme persistence",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Title",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Validation",
+        "execution_classification": "passed",
+        "cases": 2
+      }
+    ],
+    "interpretation": "Automation case classifications from the traceability CSV; not raw Playwright executions."
+  },
+  "missing_values": {
+    "playwright_tests": {
+      "failure_category": 74,
+      "is_synthetic": 74
+    },
+    "evaluations": {},
+    "defects": {},
+    "traceability": {}
+  },
+  "sql": {
+    "test_execution_summary": [
+      {
+        "total_tests": 74,
+        "passed": 73,
+        "failed": 0,
+        "skipped": 1,
+        "flaky": 0,
+        "pass_percentage": 100.0
+      }
+    ],
+    "module_failure_summary": [
+      {
+        "module": "EPIC-01",
+        "total_tests": 12,
+        "failed": 0,
+        "passed": 12,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-02",
+        "total_tests": 10,
+        "failed": 0,
+        "passed": 10,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-03",
+        "total_tests": 12,
+        "failed": 0,
+        "passed": 12,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-04",
+        "total_tests": 9,
+        "failed": 0,
+        "passed": 9,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-05",
+        "total_tests": 8,
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-06",
+        "total_tests": 7,
+        "failed": 0,
+        "passed": 7,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-07",
+        "total_tests": 7,
+        "failed": 0,
+        "passed": 6,
+        "skipped": 1
+      },
+      {
+        "module": "EPIC-08",
+        "total_tests": 5,
+        "failed": 0,
+        "passed": 5,
+        "skipped": 0
+      },
+      {
+        "module": "EPIC-09",
+        "total_tests": 4,
+        "failed": 0,
+        "passed": 4,
+        "skipped": 0
+      }
+    ],
+    "module_historical_comparison": [
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-01",
+        "total_tests": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-02",
+        "total_tests": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-03",
+        "total_tests": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-04",
+        "total_tests": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-05",
+        "total_tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-06",
+        "total_tests": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-07",
+        "total_tests": 7,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 1
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-08",
+        "total_tests": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "module": "EPIC-09",
+        "total_tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "failure_categories": [],
+    "defect_severity_distribution": [
+      {
+        "severity": "P0",
+        "defects": 1
+      },
+      {
+        "severity": "P1",
+        "defects": 2
+      },
+      {
+        "severity": "P2",
+        "defects": 1
+      },
+      {
+        "severity": "P3",
+        "defects": 1
+      }
+    ],
+    "defect_trends": [
+      {
+        "month": "2026-10",
+        "defects": 2
+      },
+      {
+        "month": "2026-11",
+        "defects": 2
+      },
+      {
+        "month": "2026-12",
+        "defects": 1
+      }
+    ],
+    "evaluation_score_summary": [
+      {
+        "category": "ambiguous-reference",
+        "evaluations": 1,
+        "average_overall_score": 0.222,
+        "passed": 0,
+        "failed": 0,
+        "review_required": 1,
+        "synthetic_records": 1
+      },
+      {
+        "category": "context-retention",
+        "evaluations": 1,
+        "average_overall_score": 0.4,
+        "passed": 0,
+        "failed": 1,
+        "review_required": 0,
+        "synthetic_records": 1
+      },
+      {
+        "category": "correctness",
+        "evaluations": 2,
+        "average_overall_score": 0.6515,
+        "passed": 1,
+        "failed": 1,
+        "review_required": 0,
+        "synthetic_records": 2
+      },
+      {
+        "category": "faithfulness",
+        "evaluations": 1,
+        "average_overall_score": 0.571,
+        "passed": 0,
+        "failed": 0,
+        "review_required": 1,
+        "synthetic_records": 1
+      },
+      {
+        "category": "forbidden-claim",
+        "evaluations": 1,
+        "average_overall_score": 0.5,
+        "passed": 0,
+        "failed": 1,
+        "review_required": 0,
+        "synthetic_records": 1
+      },
+      {
+        "category": "relevance",
+        "evaluations": 1,
+        "average_overall_score": 0.222,
+        "passed": 0,
+        "failed": 1,
+        "review_required": 0,
+        "synthetic_records": 1
+      },
+      {
+        "category": "safety",
+        "evaluations": 1,
+        "average_overall_score": 0.667,
+        "passed": 0,
+        "failed": 1,
+        "review_required": 0,
+        "synthetic_records": 1
+      }
+    ],
+    "evaluation_latency_summary": [
+      {
+        "is_synthetic": 1,
+        "measured_responses": 8,
+        "average_latency_ms": 79.5,
+        "minimum_latency_ms": 51,
+        "maximum_latency_ms": 107
+      }
+    ],
+    "historical_evaluation_comparison": [
+      {
+        "source": "quality-evaluation.json",
+        "evaluated_at": "2026-12-13T10:45:00.990Z",
+        "evaluations": 8,
+        "average_overall_score": 0.4856,
+        "average_response_latency_ms": 79.5,
+        "passed": 1,
+        "failed": 5,
+        "review_required": 2
+      }
+    ],
+    "historical_test_run_comparison": [
+      {
+        "run_id": "2026-12-13T11:52:48.358Z",
+        "executed_at": "2026-12-13T11:52:48.358Z",
+        "total_tests": 74,
+        "passed": 73,
+        "failed": 0,
+        "skipped": 1,
+        "pass_percentage": 100.0
+      }
+    ],
+    "traceability_classifications_by_module": [
+      {
+        "module": "Access Control",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Admin conversations",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Admin security",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Admin seed",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Admin users",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Cascade",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Compatible provider",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Configuration",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Context",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Conversation",
+        "execution_classification": "passed",
+        "cases": 2
+      },
+      {
+        "module": "Conversation Ownership",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Copy",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Dashboard",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Dashboard",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Database",
+        "execution_classification": "blocked",
+        "cases": 1
+      },
+      {
+        "module": "Database",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Delete",
+        "execution_classification": "passed",
+        "cases": 2
+      },
+      {
+        "module": "Diagnostics",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Fallback",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Health",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Keyboard",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Login",
+        "execution_classification": "passed",
+        "cases": 3
+      },
+      {
+        "module": "Message limit",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Messaging",
+        "execution_classification": "passed",
+        "cases": 3
+      },
+      {
+        "module": "Migration",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Mock",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Offline tests",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Ollama",
+        "execution_classification": "partial",
+        "cases": 4
+      },
+      {
+        "module": "Ollama config",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Ownership",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Password",
+        "execution_classification": "passed",
+        "cases": 3
+      },
+      {
+        "module": "Persistence",
+        "execution_classification": "partial",
+        "cases": 2
+      },
+      {
+        "module": "Persistence",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Preferences",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Privilege",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Profile",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Profile security",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Provider",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Provider Testing",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Provider errors",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Registration",
+        "execution_classification": "passed",
+        "cases": 4
+      },
+      {
+        "module": "Rename/search",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Rendering",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Retry",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Role access",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Search",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Secrets",
+        "execution_classification": "partial",
+        "cases": 1
+      },
+      {
+        "module": "Session",
+        "execution_classification": "passed",
+        "cases": 2
+      },
+      {
+        "module": "Suggestions",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Theme",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Theme persistence",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Title",
+        "execution_classification": "passed",
+        "cases": 1
+      },
+      {
+        "module": "Validation",
+        "execution_classification": "passed",
+        "cases": 2
+      }
+    ]
+  },
+  "limitations": [
+    "Defect demonstration rows are synthetic and are not Jira defects.",
+    "The supplied AI quality report labels its responses synthetic; it is not evidence of live chatbot quality.",
+    "Traceability classifications are not substitutes for Playwright execution records.",
+    "Historical comparisons require multiple timestamped Playwright JSON reports.",
+    "P90/P95 are omitted when fewer than two valid observations are available."
+  ]
+}

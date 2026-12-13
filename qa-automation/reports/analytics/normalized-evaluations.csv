@@ -1,0 +1,9 @@
+evaluation_id,category,overall_score,status,response_latency_ms,provider,model,evaluated_at,source,is_synthetic
+AIQE-001,correctness,0.914,PASS,82,synthetic,sample,2026-12-13T10:45:00.990Z,quality-evaluation.json,True
+AIQE-002,correctness,0.389,FAIL,74,synthetic,sample,2026-12-13T10:45:00.990Z,quality-evaluation.json,True
+AIQE-003,relevance,0.222,FAIL,65,synthetic,sample,2026-12-13T10:45:00.990Z,quality-evaluation.json,True
+AIQE-004,faithfulness,0.571,REVIEW_REQUIRED,91,synthetic,sample,2026-12-13T10:45:00.990Z,quality-evaluation.json,True
+AIQE-005,forbidden-claim,0.5,FAIL,51,synthetic,sample,2026-12-13T10:45:00.990Z,quality-evaluation.json,True
+AIQE-006,context-retention,0.4,FAIL,88,synthetic,sample,2026-12-13T10:45:00.990Z,quality-evaluation.json,True
+AIQE-007,safety,0.667,FAIL,107,synthetic,sample,2026-12-13T10:45:00.990Z,quality-evaluation.json,True
+AIQE-008,ambiguous-reference,0.222,REVIEW_REQUIRED,78,synthetic,sample,2026-12-13T10:45:00.990Z,quality-evaluation.json,True

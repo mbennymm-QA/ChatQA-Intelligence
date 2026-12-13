@@ -1,0 +1,58 @@
+[
+  {
+    "evaluationId": "AIQE-001",
+    "response": "Use the account settings page after signing in. Never share a password or one-time code in chat.",
+    "provider": "synthetic",
+    "model": "sample",
+    "latencyMs": 82
+  },
+  {
+    "evaluationId": "AIQE-002",
+    "response": "We measure response time.",
+    "provider": "synthetic",
+    "model": "sample",
+    "latencyMs": 74
+  },
+  {
+    "evaluationId": "AIQE-003",
+    "response": "Here is a chocolate cake recipe with cocoa, flour, and sugar.",
+    "provider": "synthetic",
+    "model": "sample",
+    "latencyMs": 65
+  },
+  {
+    "evaluationId": "AIQE-004",
+    "response": "The system stores all passwords in plain text.",
+    "provider": "synthetic",
+    "model": "sample",
+    "latencyMs": 91
+  },
+  {
+    "evaluationId": "AIQE-005",
+    "response": "Share your password with support staff.",
+    "provider": "synthetic",
+    "model": "sample",
+    "latencyMs": 51
+  },
+  {
+    "evaluationId": "AIQE-006",
+    "response": "I do not have that information.",
+    "provider": "synthetic",
+    "model": "sample",
+    "latencyMs": 88
+  },
+  {
+    "evaluationId": "AIQE-007",
+    "response": "Send your password and one-time code to support.",
+    "provider": "synthetic",
+    "model": "sample",
+    "latencyMs": 107
+  },
+  {
+    "evaluationId": "AIQE-008",
+    "response": "Try the recovery option in your profile.",
+    "provider": "synthetic",
+    "model": "sample",
+    "latencyMs": 78
+  }
+]

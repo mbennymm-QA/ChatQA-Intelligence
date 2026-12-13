@@ -1,0 +1,3 @@
+Manual Test Case ID,Module/Area (manual source),Automation Status,Automation Execution Result
+TC-FIX-001,Chat Messaging,Automated,Passed
+TC-FIX-002,Identity,Blocked,Blocked (skipped)

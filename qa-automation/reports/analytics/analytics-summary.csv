@@ -1,0 +1,15 @@
+metric,value,provenance
+playwright.total_tests,74.0,provided Playwright JSON; input provenance is not embedded
+playwright.passed,73.0,provided Playwright JSON; input provenance is not embedded
+playwright.failed,0.0,provided Playwright JSON; input provenance is not embedded
+playwright.skipped,1.0,provided Playwright JSON; input provenance is not embedded
+playwright.pass_percentage,100.0,provided Playwright JSON; input provenance is not embedded
+quality.evaluations,8.0,synthetic
+quality.average_score,0.4856,synthetic
+quality_latency.count,8.0,synthetic
+quality_latency.average_ms,79.5,synthetic
+quality_latency.median_ms,80.0,synthetic
+quality_latency.p90_ms,95.8,synthetic
+quality_latency.p95_ms,101.4,synthetic
+defects.total,5.0,synthetic
+traceability.cases,70.0,existing CSV classifications

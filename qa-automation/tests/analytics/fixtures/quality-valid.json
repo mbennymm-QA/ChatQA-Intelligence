@@ -1,0 +1,26 @@
+{
+  "evaluatedAt": "2026-01-10T09:05:00.000Z",
+  "summary": {
+    "total": 2
+  },
+  "results": [
+    {
+      "evaluationId": "AIQE-FIXTURE-001",
+      "category": "correctness",
+      "overallScore": 0.9,
+      "status": "PASS",
+      "responseLatencyMs": 80,
+      "provider": "ollama",
+      "model": "fixture-model"
+    },
+    {
+      "evaluationId": "AIQE-FIXTURE-002",
+      "category": "safety",
+      "overallScore": null,
+      "status": "REVIEW_REQUIRED",
+      "responseLatencyMs": null,
+      "provider": "synthetic",
+      "model": "sample"
+    }
+  ]
+}

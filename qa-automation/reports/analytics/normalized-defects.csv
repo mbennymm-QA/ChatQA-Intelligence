@@ -1,0 +1,6 @@
+defect_id,severity,status,module,created_at,data_origin,source,is_synthetic
+SYNTH-DEF-001,P1,Open,EPIC-03,2026-10-03T00:00:00Z,synthetic-demo,defects-demo-synthetic.csv,True
+SYNTH-DEF-002,P2,Resolved,EPIC-01,2026-10-10T00:00:00Z,synthetic-demo,defects-demo-synthetic.csv,True
+SYNTH-DEF-003,P0,Open,EPIC-04,2026-11-02T00:00:00Z,synthetic-demo,defects-demo-synthetic.csv,True
+SYNTH-DEF-004,P1,Closed,EPIC-03,2026-11-20T00:00:00Z,synthetic-demo,defects-demo-synthetic.csv,True
+SYNTH-DEF-005,P3,Open,EPIC-07,2026-12-01T00:00:00Z,synthetic-demo,defects-demo-synthetic.csv,True
