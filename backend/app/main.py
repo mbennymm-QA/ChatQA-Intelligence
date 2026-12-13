@@ -1,5 +1,6 @@
 import logging
 from collections.abc import Awaitable, Callable
+from pathlib import Path
 from time import perf_counter
 
 from fastapi import FastAPI, Request, Response
@@ -8,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.core.config import settings
+from app.core.config import ENV_FILE, settings
 from app.routers import admin, auth, conversations, profile
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -16,7 +17,7 @@ logger = logging.getLogger("chatqa")
 
 app = FastAPI(
     title="ChatQA Intelligence API",
-    description="A persisted chat application API powered by a deterministic mock response provider.",
+    description="A persisted chat application API with configurable mock and AI response providers.",
     version="1.0.0",
 )
 
@@ -66,8 +67,36 @@ async def unhandled_exception_handler(_request: Request, exc: Exception) -> JSON
 
 
 @app.get("/api/health", tags=["health"])
-def health() -> dict[str, str]:
-    return {"status": "ok"}
+def health() -> dict[str, str | bool | None]:
+    if settings.llm_provider == "openai_compatible":
+        api_key = settings.llm_api_key
+        api_key_variable = "LLM_API_KEY"
+    else:
+        api_key = None
+        api_key_variable = None
+    api_key_value = api_key.get_secret_value() if api_key is not None else None
+    model = (
+        settings.ollama_model
+        if settings.llm_provider == "ollama"
+        else settings.llm_model
+        if settings.llm_provider == "openai_compatible"
+        else None
+    )
+
+    return {
+        "status": "ok",
+        "llm_provider": settings.llm_provider,
+        "llm_model": model,
+        "llm_api_key_variable": api_key_variable,
+        "llm_api_key_present": api_key is not None,
+        "llm_api_key_empty": api_key_variable is not None
+        and (not api_key_value or not api_key_value.strip()),
+        "env_file_loaded": _env_file_loaded(),
+    }
+
+
+def _env_file_loaded() -> bool:
+    return Path(ENV_FILE).is_file()
 
 
 app.include_router(auth.router)

@@ -7,6 +7,7 @@ import type {
   MessagePair,
   Paginated,
   Profile,
+  ProviderStatus,
   TokenResponse,
   User,
   UserSettings,
@@ -37,6 +38,10 @@ export const authApi = {
   login: async (data: { email: string; password: string }) =>
     (await api.post<TokenResponse>("/api/auth/login", data)).data,
   me: async () => (await api.get<User>("/api/auth/me")).data,
+};
+
+export const systemApi = {
+  health: async () => (await api.get<ProviderStatus>("/api/health")).data,
 };
 
 export const conversationApi = {
