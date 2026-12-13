@@ -199,3 +199,13 @@ The current interface includes the following primary screens. See [UI overview a
 - **Workspace:** conversation sidebar, search, new conversation, starter prompts, and provider/model indicator.
 - **Conversation:** user and assistant message presentation, composer, and response status.
 - **Settings:** profile name, password update, appearance preference, and account details.
+
+
+## QA execution results (2026-12-13)
+
+A documented analysis of the supplied combined report is available at [QA run analysis](reports/qa-run-2026-12-13-analysis.md).
+
+- Playwright: **75 passed, 0 failed, 1 skipped** (76 reported; 100% of non-skipped tests).
+- Captured response evaluation: **2 pass, 3 fail, 3 review required** across 8 deterministic-mock responses.
+- Automation mapping: **35/35 stories**, **60/60 scenarios**, and **69/70 cases fully or partially automated** (55 full, 14 partial, 1 blocked).
+- **Caveat:** quality evaluation used a deterministic mock provider; defect rows are synthetic demo data, not Jira-exported defects. See the analysis for methodology and limitations.
