@@ -189,3 +189,13 @@ Conversation endpoints verify ownership and return `404` for another user’s co
 - The seed command creates one administrator and a small sample conversation; it does not provision demo credentials.
 - There is no email verification, password-reset email workflow, refresh-token rotation, or production deployment configuration.
 - SQLite is suitable for local development. Use PostgreSQL for multi-user or deployment testing.
+
+
+## UI overview
+
+The current interface includes the following primary screens. See [UI overview and screenshot asset guide](docs/ui-overview.md) for the screen-by-screen walkthrough and recommended screenshot filenames.
+
+- **Authentication:** sign-in and account registration.
+- **Workspace:** conversation sidebar, search, new conversation, starter prompts, and provider/model indicator.
+- **Conversation:** user and assistant message presentation, composer, and response status.
+- **Settings:** profile name, password update, appearance preference, and account details.
