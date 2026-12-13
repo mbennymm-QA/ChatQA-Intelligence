@@ -1,0 +1,88 @@
+{
+  "config": {},
+  "errors": [],
+  "stats": {
+    "startTime": "2026-01-10T09:00:00.000Z",
+    "duration": 120,
+    "expected": 1,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "suites": [
+    {
+      "title": "EPIC-03",
+      "file": "tests/api/epic-03-chat/chat.api.spec.ts",
+      "specs": [
+        {
+          "id": "test-passed",
+          "title": "Send a message @EPIC-03",
+          "line": 10,
+          "tags": ["EPIC-03"],
+          "tests": [
+            {
+              "projectName": "api",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 40,
+                  "retry": 0,
+                  "errors": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "test-failed",
+          "title": "Validate response @EPIC-03",
+          "line": 20,
+          "tags": ["EPIC-03"],
+          "tests": [
+            {
+              "projectName": "api",
+              "expectedStatus": "passed",
+              "status": "unexpected",
+              "results": [
+                {
+                  "status": "failed",
+                  "duration": 12,
+                  "retry": 0,
+                  "errors": [
+                    {
+                      "message": "AssertionError: expected 1 to equal 2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "test-skipped",
+          "title": "PostgreSQL only @EPIC-07",
+          "line": 30,
+          "tags": ["EPIC-07"],
+          "tests": [
+            {
+              "projectName": "api",
+              "expectedStatus": "skipped",
+              "status": "skipped",
+              "results": [
+                {
+                  "status": "skipped",
+                  "duration": 0,
+                  "retry": 0,
+                  "errors": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "suites": []
+    }
+  ]
+}

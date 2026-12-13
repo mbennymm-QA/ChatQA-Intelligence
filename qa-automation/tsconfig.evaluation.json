@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": false,
+    "rootDir": ".",
+    "outDir": ".artifacts/evaluation-build",
+    "resolveJsonModule": true
+  },
+  "include": [
+    "src/evaluation/**/*.ts",
+    "scripts/run-quality-evaluation.ts",
+    "tests/unit/evaluation.test.ts"
+  ]
+}

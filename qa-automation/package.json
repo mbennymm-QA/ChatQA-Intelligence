@@ -1,0 +1,36 @@
+{
+  "name": "chatqa-intelligence-playwright",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Isolated Playwright automation for ChatQA Intelligence",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=ui",
+    "test:api": "playwright test --project=api",
+    "test:auth": "playwright test --grep @EPIC-01",
+    "test:epic-01": "playwright test --grep @EPIC-01",
+    "test:epic-02": "playwright test --grep @EPIC-02",
+    "test:epic-03": "playwright test --grep @EPIC-03",
+    "test:epic-04": "playwright test --grep @EPIC-04",
+    "test:epic-05": "playwright test --grep @EPIC-05",
+    "test:epic-06": "playwright test --grep @EPIC-06",
+    "test:epic-07": "playwright test --grep @EPIC-07",
+    "test:epic-08": "playwright test --grep @EPIC-08",
+    "test:epic-09": "playwright test --grep @EPIC-09",
+    "typecheck": "tsc --noEmit",
+    "build:evaluation": "tsc --project tsconfig.evaluation.json",
+    "test:evaluation": "npm run build:evaluation && node --test .artifacts/evaluation-build/tests/unit/evaluation.test.js",
+    "evaluate:sample": "npm run build:evaluation && node .artifacts/evaluation-build/scripts/run-quality-evaluation.js",
+    "report": "playwright show-report"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.10.2",
+    "dotenv": "^16.4.7",
+    "typescript": "~5.7.2"
+  }
+}
